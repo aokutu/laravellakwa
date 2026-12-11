@@ -1,15 +1,23 @@
 <?php
 
+use App\Livewire\Auth\Login;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+
+Route::get('/login', Login::class)->name('login');
+Route::post('/logout', function () {
+    Auth::logout();
+    session()->invalidate();
+    session()->regenerateToken();
+
+    return redirect('/login');
+})->name('logout');
 
 Route::get('/', function () {
     return view('welcome');
 });
 
 // Session & Zone Selection
-Route::get('/logout', function () {
-    return 'Logout';
-});
 
 Route::get('/zones/select', function () {
     return 'Zone selected';
