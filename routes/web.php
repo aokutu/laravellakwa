@@ -6,117 +6,259 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/logout', fn () => 'Logout');
-Route::get('/zones/select', fn () => response()->json(['status' => 'zone selected']));
+// Session & Zone Selection
+Route::get('/logout', function () {
+    return 'Logout';
+});
+
+Route::get('/zones/select', function () {
+    return 'Zone selected';
+});
 
 // Administrator
 Route::prefix('admin')->group(function () {
-    Route::get('/users', fn () => 'User Admin');
-    Route::get('/company', fn () => 'Company Admin');
-    Route::get('/zones', fn () => 'Zone Admin');
-    Route::get('/backup', fn () => 'Backup Database');
-    Route::get('/audit-trail', fn () => 'Audit Trail');
+    Route::get('/users', function () {
+        return 'User Admin';
+    });
+    Route::get('/company', function () {
+        return 'Company Admin';
+    });
+    Route::get('/zones', function () {
+        return 'Zone Admin';
+    });
+    Route::get('/backup', function () {
+        return 'Backup Database';
+    });
+    Route::get('/audit-trail', function () {
+        return 'Audit Trail';
+    });
 });
 
 // Client Registration
 Route::prefix('clients')->group(function () {
-    Route::get('/create', fn () => 'New Client');
-    Route::get('/edit', fn () => 'Edit Client');
-    Route::get('/multi-edit', fn () => 'Multi Edit Clients');
-    Route::get('/transfer', fn () => 'Account Taken Over');
-    Route::get('/registry', fn () => 'View Clients');
-    Route::get('/trail', fn () => 'Account Trail');
-    Route::get('/tally', fn () => 'Clients Tally');
-    Route::get('/status-tally', fn () => 'Client Status Tally');
+    Route::get('/create', function () {
+        return 'New Client';
+    });
+    Route::get('/edit', function () {
+        return 'Edit Client';
+    });
+    Route::get('/multi-edit', function () {
+        return 'Multi Edit Clients';
+    });
+    Route::get('/transfer', function () {
+        return 'Account Taken Over';
+    });
+    Route::get('/registry', function () {
+        return 'View Clients';
+    });
+    Route::get('/trail', function () {
+        return 'Account Trail';
+    });
+    Route::get('/tally', function () {
+        return 'Clients Tally';
+    });
+    Route::get('/status-tally', function () {
+        return 'Client Status Tally';
+    });
 });
 
 // Meters
 Route::prefix('meters')->group(function () {
-    Route::get('/admin', fn () => 'Meters Admin');
-    Route::get('/registry', fn () => 'Meters Registry');
-    Route::get('/trail', fn () => 'Meter Trail');
+    Route::get('/admin', function () {
+        return 'Meters Admin';
+    });
+    Route::get('/registry', function () {
+        return 'Meters Registry';
+    });
+    Route::get('/trail', function () {
+        return 'Meter Trail';
+    });
 });
 
 // Production
 Route::prefix('production')->group(function () {
-    Route::get('/billing', fn () => 'Production Billing');
-    Route::get('/master-meters', fn () => 'Master Meters & Consumption Reports');
-    Route::get('/water-flow', fn () => 'Water Flow Report');
+    Route::get('/billing', function () {
+        return 'Production Billing';
+    });
+    Route::get('/master-meters', function () {
+        return 'Master Meters & Consumption Reports';
+    });
+    Route::get('/water-flow', function () {
+        return 'Water Flow Report';
+    });
 });
 
 // Billing
 Route::prefix('billing')->group(function () {
-    Route::get('/print', fn () => 'Print Bill');
-    Route::get('/single', fn () => 'Single Billing');
-    Route::get('/multi', fn () => 'Multi Billing');
-    Route::get('/field', fn () => 'Field Billing');
-    Route::get('/reports/bills-1', fn () => 'Bills Report I');
-    Route::get('/reports/non-water', fn () => 'Non-Water Bills');
-    Route::get('/statements/mini', fn () => 'Mini Statement');
-    Route::get('/statements/full', fn () => 'Full Statement');
-    Route::get('/reports/bills-2', fn () => 'Bills Report II');
-    Route::get('/reports/consumption', fn () => 'Consumption Report');
-    Route::get('/reports/unread-meters', fn () => 'Unread Water Meters');
+    Route::get('/print', function () {
+        return 'Print Bill';
+    });
+    Route::get('/single', function () {
+        return 'Single Billing';
+    });
+    Route::get('/multi', function () {
+        return 'Multi Billing';
+    });
+    Route::get('/field', function () {
+        return 'Field Billing';
+    });
+    Route::get('/reports/bills-1', function () {
+        return 'Bills Report I';
+    });
+    Route::get('/reports/non-water', function () {
+        return 'Non-Water Bills';
+    });
+    Route::get('/statements/mini', function () {
+        return 'Mini Statement';
+    });
+    Route::get('/statements/full', function () {
+        return 'Full Statement';
+    });
+    Route::get('/reports/bills-2', function () {
+        return 'Bills Report II';
+    });
+    Route::get('/reports/consumption', function () {
+        return 'Consumption Report';
+    });
+    Route::get('/reports/unread-meters', function () {
+        return 'Unread Water Meters';
+    });
 });
 
 // Damages
 Route::prefix('damages')->group(function () {
-    Route::get('/', fn () => 'Damages');
+    Route::get('/', function () {
+        return 'Damages';
+    });
 });
 
 // Accounts
 Route::prefix('accounts')->group(function () {
-    Route::get('/payment-codes', fn () => 'Payment Codes');
-    Route::get('/bank-statements', fn () => 'Payment Uploads');
-    Route::get('/link-slips', fn () => 'Link Slips');
-    Route::get('/pay-notifications', fn () => 'Pay Notifications');
-    Route::get('/receipts', fn () => 'Receipts');
-    Route::get('/reports/receipts', fn () => 'Receipts Report');
-    Route::get('/reports/revenue', fn () => 'Accounts Report I');
-    Route::get('/reports/pending-balances', fn () => 'Pending Balances Report');
-    Route::get('/reports/detailed-pending', fn () => 'Detailed Pending Balances');
-    Route::get('/reports/paypoint', fn () => 'Paypoint Report');
-    Route::get('/reports/bill-payment', fn () => 'Bill/Payment Report');
+    Route::get('/payment-codes', function () {
+        return 'Payment Codes';
+    });
+    Route::get('/bank-statements', function () {
+        return 'Payment Uploads';
+    });
+    Route::get('/link-slips', function () {
+        return 'Link Slips';
+    });
+    Route::get('/pay-notifications', function () {
+        return 'Pay Notifications';
+    });
+    Route::get('/receipts', function () {
+        return 'Receipts';
+    });
+    Route::get('/reports/receipts', function () {
+        return 'Receipts Report';
+    });
+    Route::get('/reports/revenue', function () {
+        return 'Accounts Report I';
+    });
+    Route::get('/reports/pending-balances', function () {
+        return 'Pending Balances Report';
+    });
+    Route::get('/reports/detailed-pending', function () {
+        return 'Detailed Pending Balances';
+    });
+    Route::get('/reports/paypoint', function () {
+        return 'Paypoint Report';
+    });
+    Route::get('/reports/bill-payment', function () {
+        return 'Bill/Payment Report';
+    });
 });
 
 // SMS
 Route::prefix('sms')->group(function () {
-    Route::get('/billing', fn () => 'Billing SMS');
-    Route::get('/custom', fn () => 'Custom SMS');
-    Route::get('/send', fn () => 'Send SMS / Email');
-    Route::get('/view', fn () => 'View SMS');
-    Route::get('/contacts', fn () => 'Edit Contacts');
+    Route::get('/billing', function () {
+        return 'Billing SMS';
+    });
+    Route::get('/custom', function () {
+        return 'Custom SMS';
+    });
+    Route::get('/send', function () {
+        return 'Send SMS / Email';
+    });
+    Route::get('/view', function () {
+        return 'View SMS';
+    });
+    Route::get('/contacts', function () {
+        return 'Edit Contacts';
+    });
 });
 
 // Inventory
 Route::prefix('inventory')->group(function () {
-    Route::get('/categories', fn () => 'Item Categories');
-    Route::get('/suppliers', fn () => 'Suppliers');
-    Route::get('/items', fn () => 'Inventory');
-    Route::get('/stock-adjustment', fn () => 'Stock Adjustment');
-    Route::get('/purchase-requests', fn () => 'Purchases Request');
-    Route::get('/quotations', fn () => 'Request for Quotation');
-    Route::get('/lpos-lsos', fn () => 'LPOs & LSOs');
-    Route::get('/goods-received', fn () => 'Goods Received');
-    Route::get('/stores-issue', fn () => 'Stores Issue Notes');
-    Route::get('/gate-pass', fn () => 'Gate Pass');
-    Route::get('/stock-card', fn () => 'Stock Card');
+    Route::get('/categories', function () {
+        return 'Item Categories';
+    });
+    Route::get('/suppliers', function () {
+        return 'Suppliers';
+    });
+    Route::get('/items', function () {
+        return 'Inventory';
+    });
+    Route::get('/stock-adjustment', function () {
+        return 'Stock Adjustment';
+    });
+    Route::get('/purchase-requests', function () {
+        return 'Purchases Request';
+    });
+    Route::get('/quotations', function () {
+        return 'Request for Quotation';
+    });
+    Route::get('/lpos-lsos', function () {
+        return 'LPOs & LSOs';
+    });
+    Route::get('/goods-received', function () {
+        return 'Goods Received';
+    });
+    Route::get('/stores-issue', function () {
+        return 'Stores Issue Notes';
+    });
+    Route::get('/gate-pass', function () {
+        return 'Gate Pass';
+    });
+    Route::get('/stock-card', function () {
+        return 'Stock Card';
+    });
 });
 
 // Mapping
 Route::prefix('mapping')->group(function () {
-    Route::get('/geo-map', fn () => 'Geo-Map');
+    Route::get('/geo-map', function () {
+        return 'Geo-Map';
+    });
 });
 
 // Reports
 Route::prefix('reports')->group(function () {
-    Route::get('/graph-summary', fn () => 'Graph Summary');
-    Route::get('/refund-deposit', fn () => 'Refund Deposit');
-    Route::get('/unprocessed-notifications', fn () => 'Unprocessed Notifications');
-    Route::get('/master-distribution', fn () => 'Master Meters Report');
-    Route::get('/activities-distribution', fn () => 'Activities Distribution Report');
-    Route::get('/debtors', fn () => 'Debtors Report');
-    Route::get('/creditors', fn () => 'Creditors Report');
-    Route::get('/aging', fn () => 'Aging Analysis Report');
-    Route::get('/consumer-analysis', fn () => 'Consumers Analysis Report');
+    Route::get('/graph-summary', function () {
+        return 'Graph Summary';
+    });
+    Route::get('/refund-deposit', function () {
+        return 'Refund Deposit';
+    });
+    Route::get('/unprocessed-notifications', function () {
+        return 'Unprocessed Notifications';
+    });
+    Route::get('/master-distribution', function () {
+        return 'Master Meters Report';
+    });
+    Route::get('/activities-distribution', function () {
+        return 'Activities Distribution Report';
+    });
+    Route::get('/debtors', function () {
+        return 'Debtors Report';
+    });
+    Route::get('/creditors', function () {
+        return 'Creditors Report';
+    });
+    Route::get('/aging', function () {
+        return 'Aging Analysis Report';
+    });
+    Route::get('/consumer-analysis', function () {
+        return 'Consumers Analysis Report';
+    });
 });
