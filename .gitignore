@@ -64,3 +64,7 @@ ide_helper_models.php
 .htaccess.save
 .user.ini
 php.ini
+
+#Oldfiles folder
+/oldfiles
+
