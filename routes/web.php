@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
 use App\Support\ZoneAccountTable;
+use App\Support\ZoneMeterTable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
@@ -13,9 +14,10 @@ Route::get('/login', Login::class)->name('login');
 Route::get('/dashboard/{section?}/{page?}', function (?string $section = null, ?string $page = null) {
     $zoneId = session('selected_zone_id');
     $zone = $zoneId ? DB::table('zones')->where('id', $zoneId)->first() : null;
-    $zonesCount = DB::table('zones')->count();
+    $zonesCount = Schema::hasTable('zones') ? DB::table('zones')->count() : 0;
 
     $totalCustomers = 0;
+    $totalMeters = 0;
 
     if (Schema::hasTable('zones')) {
         $zoneNumbers = DB::table('zones')
@@ -23,10 +25,16 @@ Route::get('/dashboard/{section?}/{page?}', function (?string $section = null, ?
             ->pluck('number');
 
         foreach ($zoneNumbers as $number) {
-            $tableName = ZoneAccountTable::tableName((string) $number);
+            $suffix = (string) $number;
 
-            if (Schema::hasTable($tableName)) {
-                $totalCustomers += DB::table($tableName)->count();
+            $accountsTable = ZoneAccountTable::tableName($suffix);
+            if (Schema::hasTable($accountsTable)) {
+                $totalCustomers += DB::table($accountsTable)->count();
+            }
+
+            $metersTable = ZoneMeterTable::tableName($suffix);
+            if (Schema::hasTable($metersTable)) {
+                $totalMeters += DB::table($metersTable)->count();
             }
         }
     }
@@ -35,10 +43,12 @@ Route::get('/dashboard/{section?}/{page?}', function (?string $section = null, ?
         'activeZone' => $zone,
         'zonesCount' => $zonesCount,
         'totalCustomers' => $totalCustomers,
+        'totalMeters' => $totalMeters,
         'section' => $section ?? 'overview',
         'page' => $page,
     ]);
 })->middleware('auth')->name('dashboard');
+
 
 
 

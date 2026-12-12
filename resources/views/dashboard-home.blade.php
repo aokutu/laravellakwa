@@ -33,6 +33,7 @@
         </div>
 
         <!-- Dashboard Metrics Row -->
+   <!-- Dashboard Metrics Row -->
         <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="rounded-xl border border-sky-200/80 bg-sky-50/40 p-4">
                 <p class="text-xs font-semibold uppercase tracking-wider text-sky-600">
@@ -51,8 +52,19 @@
                     {{ number_format($totalCustomers) }}
                 </p>
             </div>
-        </div>
-    </div>
+
+            <div class="rounded-xl border border-sky-200/80 bg-sky-50/40 p-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-sky-600">
+                    Total Meters
+                </p>
+                <p class="mt-1 text-2xl font-bold text-sky-950 tabular-nums">
+                    {{ number_format($totalMeters) }}
+                </p>
+            </div>
+        </div> 
+
+
+    
 
     <script>
         (function () {
