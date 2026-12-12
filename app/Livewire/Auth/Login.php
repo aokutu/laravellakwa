@@ -44,7 +44,8 @@ class Login extends Component
         session()->regenerate();
         session(['selected_zone_id' => $this->zoneId]);
 
-        return $this->redirect('/', navigate: false);
+        return $this->redirect('/dashboard', navigate: false);
+        
     }
 
     public function render()

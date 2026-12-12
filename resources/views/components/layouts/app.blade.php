@@ -17,57 +17,460 @@
 
 <div class="min-h-screen flex">
     <!-- Left Sidebar (Navy Blue + Sky Blue Accents) -->
-    <aside class="w-64 bg-sky-950 text-white border-r border-sky-900 p-4 space-y-2 shrink-0 flex flex-col">
-        <div class="pb-3 mb-2 border-b border-sky-800">
+  <aside class="w-72 bg-sky-950 text-white border-r border-sky-900 p-4 space-y-1.5 shrink-0 overflow-y-auto max-h-screen">
+    <div class="pb-3 mb-2 border-b border-sky-800">
+        <div class="flex items-center gap-2">
+            <span aria-hidden="true" class="text-sky-300 text-base">&#128167;</span>
             <span class="font-bold text-lg text-sky-300">Water Billing</span>
-            <p class="text-xs text-sky-200/80 mt-0.5">
-                Zone: <span class="text-white font-medium">{{ $zone ? $zone->number . ' - ' . $zone->zone : 'None' }}</span>
-            </p>
         </div>
+        <p class="text-xs text-sky-200/80 mt-1 flex items-center gap-1.5">
+            <span aria-hidden="true" class="text-sky-300">&#128205;</span>
+            <span>Zone: <strong class="text-white font-medium">{{ $zone ? $zone->number . ' - ' . $zone->zone : 'None' }}</strong></span>
+        </p>
+    </div>
 
-        <a href="/dashboard" class="block px-3 py-2 rounded-lg bg-sky-600 text-sm font-medium text-white shadow-xs">
-            Overview
-        </a>
+    <a href="/dashboard" class="flex items-center gap-2 px-3 py-2 rounded-lg bg-sky-600 text-sm font-medium text-white">
+        <span aria-hidden="true">&#9635;</span>
+        <span>Overview</span>
+    </a>
 
-        <!-- Group 1: Clients & Meters -->
-        <div>
-            <button type="button" data-toggle-sub="#sub-clients" class="menu-toggle w-full text-left px-3 py-2 rounded-lg text-sm text-sky-100 hover:bg-sky-900 flex items-center justify-between cursor-pointer">
-                <span>1. Clients &amp; Meters</span>
-                <span class="text-xs text-sky-300">+</span>
-            </button>
-            <div id="sub-clients" class="hidden pl-4 mt-1 space-y-1">
-                <a href="/clients" class="block px-3 py-1.5 rounded text-sm text-sky-200/80 hover:text-white hover:bg-sky-900/70">View Clients</a>
-                <a href="/clients/new" class="block px-3 py-1.5 rounded text-sm text-sky-200/80 hover:text-white hover:bg-sky-900/70">New Client</a>
-                <a href="/meters" class="block px-3 py-1.5 rounded text-sm text-sky-200/80 hover:text-white hover:bg-sky-900/70">Meters Reg</a>
-            </div>
+    <!-- ADMINISTRATOR -->
+    <div>
+        <button type="button" data-toggle-sub="#sub-admin" class="menu-toggle w-full text-left px-3 py-2 rounded-lg text-sm text-sky-100 hover:bg-sky-900 flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2">
+                <span aria-hidden="true" class="text-sky-300">&#9881;</span>
+                <span>ADMINISTRATOR</span>
+            </span>
+            <span class="text-xs text-sky-300">+</span>
+        </button>
+        <div id="sub-admin" class="hidden pl-4 mt-1 space-y-1 border-l border-sky-800">
+            <a href="/dashboard/admin/users" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128100;</span>
+                <span>USER ADMIN</span>
+            </a>
+            <a href="/dashboard/admin/company" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#127970;</span>
+                <span>COMPANY ADM</span>
+            </a>
+            <a href="/dashboard/admin/zones" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128205;</span>
+                <span>ZONE ADM</span>
+            </a>
+            <a href="/dashboard/admin/backup-db" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128190;</span>
+                <span>BACKUP DB</span>
+            </a>
+            <a href="/dashboard/admin/audit-trail" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128220;</span>
+                <span>AUDIT TRAIL</span>
+            </a>
         </div>
+    </div>
 
-        <!-- Group 2: Billing & Accounts -->
-        <div>
-            <button type="button" data-toggle-sub="#sub-billing" class="menu-toggle w-full text-left px-3 py-2 rounded-lg text-sm text-sky-100 hover:bg-sky-900 flex items-center justify-between cursor-pointer">
-                <span>2. Billing &amp; Accounts</span>
-                <span class="text-xs text-sky-300">+</span>
-            </button>
-            <div id="sub-billing" class="hidden pl-4 mt-1 space-y-1">
-                <a href="/billing/single" class="block px-3 py-1.5 rounded text-sm text-sky-200/80 hover:text-white hover:bg-sky-900/70">Single Billing</a>
-                <a href="/billing/multi" class="block px-3 py-1.5 rounded text-sm text-sky-200/80 hover:text-white hover:bg-sky-900/70">Multi Billing</a>
-                <a href="/accounts/receipts" class="block px-3 py-1.5 rounded text-sm text-sky-200/80 hover:text-white hover:bg-sky-900/70">Receipts</a>
-            </div>
+    <!-- CLIENT REG -->
+    <div>
+        <button type="button" data-toggle-sub="#sub-clients" class="menu-toggle w-full text-left px-3 py-2 rounded-lg text-sm text-sky-100 hover:bg-sky-900 flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2">
+                <span aria-hidden="true" class="text-sky-300">&#128101;</span>
+                <span>CLIENT REG</span>
+            </span>
+            <span class="text-xs text-sky-300">+</span>
+        </button>
+        <div id="sub-clients" class="hidden pl-4 mt-1 space-y-1 border-l border-sky-800">
+            <a href="/dashboard/clients/new" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#10133;</span>
+                <span>New client</span>
+            </a>
+            <a href="/dashboard/clients/edit" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#9998;</span>
+                <span>Edit client</span>
+            </a>
+            <a href="/dashboard/clients/multi-edit" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#9998;</span>
+                <span>Multi Edit</span>
+            </a>
+            <a href="/dashboard/clients/transfer" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#8644;</span>
+                <span>Acc Taken Over</span>
+            </a>
+            <a href="/dashboard/clients" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128065;</span>
+                <span>View client</span>
+            </a>
+            <a href="/dashboard/clients/trail" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128337;</span>
+                <span>Acc trail</span>
+            </a>
+            <a href="/dashboard/clients/tally" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#35;</span>
+                <span>Clients Tally</span>
+            </a>
+            <a href="/dashboard/clients/status-tally" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#9745;</span>
+                <span>Client Status Tally</span>
+            </a>
         </div>
+    </div>
 
-        <!-- Group 3: Admin & Reports -->
-        <div>
-            <button type="button" data-toggle-sub="#sub-admin" class="menu-toggle w-full text-left px-3 py-2 rounded-lg text-sm text-sky-100 hover:bg-sky-900 flex items-center justify-between cursor-pointer">
-                <span>3. Admin &amp; Reports</span>
-                <span class="text-xs text-sky-300">+</span>
-            </button>
-            <div id="sub-admin" class="hidden pl-4 mt-1 space-y-1">
-                <a href="/admin/users" class="block px-3 py-1.5 rounded text-sm text-sky-200/80 hover:text-white hover:bg-sky-900/70">User Admin</a>
-                <a href="/admin/zones" class="block px-3 py-1.5 rounded text-sm text-sky-200/80 hover:text-white hover:bg-sky-900/70">Zone Admin</a>
-                <a href="/reports/graph-summary" class="block px-3 py-1.5 rounded text-sm text-sky-200/80 hover:text-white hover:bg-sky-900/70">Graph Summary</a>
-            </div>
+    <!-- METERS I -->
+    <div>
+        <button type="button" data-toggle-sub="#sub-meters" class="menu-toggle w-full text-left px-3 py-2 rounded-lg text-sm text-sky-100 hover:bg-sky-900 flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2">
+                <span aria-hidden="true" class="text-sky-300">&#9200;</span>
+                <span>METERS I</span>
+            </span>
+            <span class="text-xs text-sky-300">+</span>
+        </button>
+        <div id="sub-meters" class="hidden pl-4 mt-1 space-y-1 border-l border-sky-800">
+            <a href="/dashboard/meters/admin" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#9881;</span>
+                <span>Meters Admin</span>
+            </a>
+            <a href="/dashboard/meters" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128203;</span>
+                <span>Meters Reg</span>
+            </a>
+            <a href="/dashboard/meters/trail" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128337;</span>
+                <span>Meter trail</span>
+            </a>
         </div>
-    </aside>
+    </div>
+
+    <!-- PRODUCTION -->
+    <div>
+        <button type="button" data-toggle-sub="#sub-production" class="menu-toggle w-full text-left px-3 py-2 rounded-lg text-sm text-sky-100 hover:bg-sky-900 flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2">
+                <span aria-hidden="true" class="text-sky-300">&#9685;</span>
+                <span>PRODUCTION</span>
+            </span>
+            <span class="text-xs text-sky-300">+</span>
+        </button>
+        <div id="sub-production" class="hidden pl-4 mt-1 space-y-1 border-l border-sky-800">
+            <a href="/dashboard/production" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128167;</span>
+                <span>PRODUCTION</span>
+            </a>
+            <a href="/dashboard/production/master-meters" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#9200;</span>
+                <span>MASTER METERS</span>
+            </a>
+            <a href="/dashboard/production/consumption-reports" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128202;</span>
+                <span>Production / Consumption Reports</span>
+            </a>
+            <a href="/dashboard/production/water-flow" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#127754;</span>
+                <span>WATER FLOW REPORT</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- BILLING -->
+    <div>
+        <button type="button" data-toggle-sub="#sub-billing" class="menu-toggle w-full text-left px-3 py-2 rounded-lg text-sm text-sky-100 hover:bg-sky-900 flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2">
+                <span aria-hidden="true" class="text-sky-300">&#128196;</span>
+                <span>BILLING</span>
+            </span>
+            <span class="text-xs text-sky-300">+</span>
+        </button>
+        <div id="sub-billing" class="hidden pl-4 mt-1 space-y-1 border-l border-sky-800">
+            <a href="/dashboard/billing/print" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128424;</span>
+                <span>PRINT BILL</span>
+            </a>
+            <a href="/dashboard/billing/single" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128196;</span>
+                <span>Single Billing</span>
+            </a>
+            <a href="/dashboard/billing/multi" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128450;</span>
+                <span>Multi Billing</span>
+            </a>
+            <a href="/dashboard/billing/field" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128221;</span>
+                <span>Field Billing</span>
+            </a>
+            <a href="/dashboard/billing/bills-report-1" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128202;</span>
+                <span>Bills Report I</span>
+            </a>
+            <a href="/dashboard/billing/non-water-bills" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128178;</span>
+                <span>Non Water Bills</span>
+            </a>
+            <a href="/dashboard/billing/mini-statement" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128195;</span>
+                <span>MiniStatement</span>
+            </a>
+            <a href="/dashboard/billing/full-statement" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128196;</span>
+                <span>Full Statement</span>
+            </a>
+            <a href="/dashboard/billing/bills-report-2" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128202;</span>
+                <span>Bills Report II</span>
+            </a>
+            <a href="/dashboard/billing/consumption-report" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128167;</span>
+                <span>Consumption Report</span>
+            </a>
+            <a href="/dashboard/billing/unread-meters" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#9888;</span>
+                <span>Unread water meters</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- DAMAGES -->
+    <div>
+        <button type="button" data-toggle-sub="#sub-damages" class="menu-toggle w-full text-left px-3 py-2 rounded-lg text-sm text-sky-100 hover:bg-sky-900 flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2">
+                <span aria-hidden="true" class="text-sky-300">&#128295;</span>
+                <span>DAMAGES</span>
+            </span>
+            <span class="text-xs text-sky-300">+</span>
+        </button>
+        <div id="sub-damages" class="hidden pl-4 mt-1 space-y-1 border-l border-sky-800">
+            <a href="/dashboard/damages" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128295;</span>
+                <span>DAMAGES</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ACCOUNTS -->
+    <div>
+        <button type="button" data-toggle-sub="#sub-accounts" class="menu-toggle w-full text-left px-3 py-2 rounded-lg text-sm text-sky-100 hover:bg-sky-900 flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2">
+                <span aria-hidden="true" class="text-sky-300">&#128179;</span>
+                <span>ACCOUNTS</span>
+            </span>
+            <span class="text-xs text-sky-300">+</span>
+        </button>
+        <div id="sub-accounts" class="hidden pl-4 mt-1 space-y-1 border-l border-sky-800">
+            <a href="/dashboard/accounts/payment-codes" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128273;</span>
+                <span>Payments codes</span>
+            </a>
+            <a href="/dashboard/accounts/payment-uploads" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128228;</span>
+                <span>Payment Uploads</span>
+            </a>
+            <a href="/dashboard/accounts/link-slips" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128279;</span>
+                <span>Link slips</span>
+            </a>
+            <a href="/dashboard/accounts/pay-notifications" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128276;</span>
+                <span>Pay notification</span>
+            </a>
+            <a href="/dashboard/accounts/receipts" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#129534;</span>
+                <span>Receipts</span>
+            </a>
+            <a href="/dashboard/accounts/receipts-reports" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128202;</span>
+                <span>Receipts Reports</span>
+            </a>
+            <a href="/dashboard/accounts/revenue" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128176;</span>
+                <span>Accounts Report I</span>
+            </a>
+            <a href="/dashboard/accounts/balance-report" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#9878;</span>
+                <span>Pending Balances report</span>
+            </a>
+            <a href="/dashboard/accounts/detailed-balances" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128203;</span>
+                <span>Detailed Pending Balances</span>
+            </a>
+            <a href="/dashboard/accounts/paypoint-report" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#127974;</span>
+                <span>Paypoint Report</span>
+            </a>
+            <a href="/dashboard/accounts/bill-payment-report" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128181;</span>
+                <span>Bill/Payment Report</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- SMS -->
+    <div>
+        <button type="button" data-toggle-sub="#sub-sms" class="menu-toggle w-full text-left px-3 py-2 rounded-lg text-sm text-sky-100 hover:bg-sky-900 flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2">
+                <span aria-hidden="true" class="text-sky-300">&#128172;</span>
+                <span>SMS</span>
+            </span>
+            <span class="text-xs text-sky-300">+</span>
+        </button>
+        <div id="sub-sms" class="hidden pl-4 mt-1 space-y-1 border-l border-sky-800">
+            <a href="/dashboard/sms/billing" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128196;</span>
+                <span>Billing sms</span>
+            </a>
+            <a href="/dashboard/sms/custom" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#9999;</span>
+                <span>Custom sms</span>
+            </a>
+            <a href="/dashboard/sms/send" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#9993;</span>
+                <span>Send sms</span>
+            </a>
+            <a href="/dashboard/sms/view" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128233;</span>
+                <span>View sms</span>
+            </a>
+            <a href="/dashboard/sms/contacts" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128211;</span>
+                <span>Edit contacts</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- INVENTORY -->
+    <div>
+        <button type="button" data-toggle-sub="#sub-inventory" class="menu-toggle w-full text-left px-3 py-2 rounded-lg text-sm text-sky-100 hover:bg-sky-900 flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2">
+                <span aria-hidden="true" class="text-sky-300">&#128230;</span>
+                <span>INVENTORY</span>
+            </span>
+            <span class="text-xs text-sky-300">+</span>
+        </button>
+        <div id="sub-inventory" class="hidden pl-4 mt-1 space-y-1 border-l border-sky-800">
+            <a href="/dashboard/inventory/categories" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#127991;</span>
+                <span>ITEM CATEGORIES</span>
+            </a>
+            <a href="/dashboard/inventory/suppliers" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128666;</span>
+                <span>SUPPLIERS</span>
+            </a>
+            <a href="/dashboard/inventory" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128230;</span>
+                <span>INVENTORY</span>
+            </a>
+            <a href="/dashboard/inventory/stock-adjustment" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#9878;</span>
+                <span>STOCK ADJUSTMENT</span>
+            </a>
+            <a href="/dashboard/inventory/purchases-req" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128221;</span>
+                <span>PURCHASES REQ</span>
+            </a>
+            <a href="/dashboard/inventory/quotation-request" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128196;</span>
+                <span>REQUEST FOR QUOTATION</span>
+            </a>
+            <a href="/dashboard/inventory/lpos" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128209;</span>
+                <span>L.P.O'S &amp; L.S.O'S</span>
+            </a>
+            <a href="/dashboard/inventory/purchases" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128229;</span>
+                <span>GOODS RECEIVED</span>
+            </a>
+            <a href="/dashboard/inventory/stores-issue" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128228;</span>
+                <span>STORES ISSUE</span>
+            </a>
+            <a href="/dashboard/inventory/gatepass" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128679;</span>
+                <span>GATE PASS</span>
+            </a>
+            <a href="/dashboard/inventory/stock-card" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128199;</span>
+                <span>STOCK CARD</span>
+            </a>
+        </div>
+    </div>
+ <!-- FLEET MANAGEMENT -->
+    <div>
+        <button type="button" data-toggle-sub="#sub-mapping" class="menu-toggle w-full text-left px-3 py-2 rounded-lg text-sm text-sky-100 hover:bg-sky-900 flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2">
+                <span aria-hidden="true" class="text-sky-300">&#128666;</span>
+                <span>FLEET MANAGEMENT</span>
+            </span>
+            <span class="text-xs text-sky-300">+</span>
+        </button>
+        <div id="sub-mapping" class="hidden pl-4 mt-1 space-y-1 border-l border-sky-800">
+            <a href="/dashboard/mapping/geo-map" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128506;</span>
+                <span>FLEET MANAGEMENT</span>
+            </a>
+        </div>
+    </div>
+
+
+
+    <!-- MAPPING -->
+    <div>
+        <button type="button" data-toggle-sub="#sub-mapping" class="menu-toggle w-full text-left px-3 py-2 rounded-lg text-sm text-sky-100 hover:bg-sky-900 flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2">
+                <span aria-hidden="true" class="text-sky-300">&#127758;</span>
+                <span>MAPPING</span>
+            </span>
+            <span class="text-xs text-sky-300">+</span>
+        </button>
+        <div id="sub-mapping" class="hidden pl-4 mt-1 space-y-1 border-l border-sky-800">
+            <a href="/dashboard/mapping/geo-map" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128506;</span>
+                <span>Geo-Map</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- REPORT -->
+    <div>
+        <button type="button" data-toggle-sub="#sub-reports" class="menu-toggle w-full text-left px-3 py-2 rounded-lg text-sm text-sky-100 hover:bg-sky-900 flex items-center justify-between cursor-pointer">
+            <span class="flex items-center gap-2">
+                <span aria-hidden="true" class="text-sky-300">&#128202;</span>
+                <span>REPORT</span>
+            </span>
+            <span class="text-xs text-sky-300">+</span>
+        </button>
+        <div id="sub-reports" class="hidden pl-4 mt-1 space-y-1 border-l border-sky-800">
+            <a href="/dashboard/reports/graph-summary" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128200;</span>
+                <span>Graph Summary</span>
+            </a>
+            <a href="/dashboard/reports/refund-deposit" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#8617;</span>
+                <span>REFUND DEPOSIT</span>
+            </a>
+            <a href="/dashboard/reports/banking" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#127974;</span>
+                <span>UNPROCESSED NOTIFICATION</span>
+            </a>
+            <a href="/dashboard/reports/master-distribution" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128203;</span>
+                <span>MASTER METERS REPORT</span>
+            </a>
+            <a href="/dashboard/reports/accounts-activity" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128202;</span>
+                <span>ACTIVITIES DISTRIBUTION REPORT</span>
+            </a>
+            <a href="/dashboard/reports/debtors" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128201;</span>
+                <span>DEBTORS REPORT</span>
+            </a>
+            <a href="/dashboard/reports/creditors" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128179;</span>
+                <span>CREDITORS REPORT</span>
+            </a>
+            <a href="/dashboard/reports/aging" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#9203;</span>
+                <span>AGING ANALYSIS REPORT</span>
+            </a>
+            <a href="/dashboard/reports/consumer-analysis" class="flex items-center gap-2 px-3 py-1.5 rounded text-xs text-sky-200/85 hover:text-white hover:bg-sky-900/70">
+                <span aria-hidden="true">&#128101;</span>
+                <span>CONSUMERS ANALYSIS REPORT</span>
+            </a>
+        </div>
+    </div>
+</aside> 
 
     <!-- Right Side -->
     <div class="flex-1 flex flex-col min-w-0">

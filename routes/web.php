@@ -5,13 +5,29 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
 Route::get('/login', Login::class)->name('login');
+
+Route::get('/dashboard/{section?}/{page?}', function (?string $section = null, ?string $page = null) {
+    $zoneId = session('selected_zone_id');
+    $zone = $zoneId ? DB::table('zones')->where('id', $zoneId)->first() : null;
+
+    return view('dashboard-home', [
+        'activeZone' => $zone,
+        'section' => $section ?? 'overview',
+        'page' => $page,
+    ]);
+})->middleware('auth')->name('dashboard'); 
+
+
+
 Route::post('/logout', function () {
     Auth::logout();
-    session()->invalidate();
-    session()->regenerateToken();
+    request()->session()->invalidate();
+    request()->session()->regenerateToken();
 
     return redirect('/login');
 })->name('logout');
+
+
 
 Route::get('/', function () {
     return view('welcome');
