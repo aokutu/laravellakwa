@@ -488,9 +488,9 @@
         </header>
 
         <!-- Main Content -->
-        <main id="content" class="p-8 lg:p-10 max-w-7xl w-full space-y-8">
-            {{ $slot }}
-        </main>
+       <main id="content" class="flex-1 min-w-0 p-6 lg:p-8 w-full space-y-8">
+    {{ $slot }}
+</main> 
     </div>
 </div>
 

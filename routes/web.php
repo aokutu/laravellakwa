@@ -4,18 +4,43 @@ use App\Livewire\Auth\Login;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 
+use App\Support\ZoneAccountTable;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+
 Route::get('/login', Login::class)->name('login');
 
 Route::get('/dashboard/{section?}/{page?}', function (?string $section = null, ?string $page = null) {
     $zoneId = session('selected_zone_id');
     $zone = $zoneId ? DB::table('zones')->where('id', $zoneId)->first() : null;
+    $zonesCount = DB::table('zones')->count();
+
+    $totalCustomers = 0;
+
+    if (Schema::hasTable('zones')) {
+        $zoneNumbers = DB::table('zones')
+            ->whereNotNull('number')
+            ->pluck('number');
+
+        foreach ($zoneNumbers as $number) {
+            $tableName = ZoneAccountTable::tableName((string) $number);
+
+            if (Schema::hasTable($tableName)) {
+                $totalCustomers += DB::table($tableName)->count();
+            }
+        }
+    }
 
     return view('dashboard-home', [
         'activeZone' => $zone,
+        'zonesCount' => $zonesCount,
+        'totalCustomers' => $totalCustomers,
         'section' => $section ?? 'overview',
         'page' => $page,
     ]);
-})->middleware('auth')->name('dashboard'); 
+})->middleware('auth')->name('dashboard');
+
+
 
 
 
