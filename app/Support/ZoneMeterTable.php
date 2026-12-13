@@ -35,6 +35,7 @@ class ZoneMeterTable
             $table->text('account');
             $table->text('status')->nullable();
             $table->date('date')->nullable();
+            
         });
 
         return $tableName;

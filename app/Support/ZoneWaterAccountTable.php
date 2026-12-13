@@ -41,6 +41,7 @@ class ZoneWaterAccountTable
             $table->text('recieptnumber');
             $table->date('recieptdate');
             $table->text('paypoint');
+            $table->index('date');
         });
 
         return $tableName;

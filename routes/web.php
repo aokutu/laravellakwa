@@ -6,53 +6,146 @@ use Illuminate\Support\Facades\Auth;
 
 use App\Support\ZoneAccountTable;
 use App\Support\ZoneMeterTable;
+use App\Support\ZoneBillTable;
+use App\Support\ZoneNonWaterBillTable;
+use App\Support\ZoneWaterAccountTable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
+
+
+
 Route::get('/login', Login::class)->name('login');
+
 
 Route::get('/dashboard/{section?}/{page?}', function (?string $section = null, ?string $page = null) {
     $zoneId = session('selected_zone_id');
     $zone = $zoneId ? DB::table('zones')->where('id', $zoneId)->first() : null;
     $zonesCount = Schema::hasTable('zones') ? DB::table('zones')->count() : 0;
 
-    $totalCustomers = 0;
-    $totalMeters = 0;
+    $today = now()->toDateString();
+    $weekStart = now()->startOfWeek()->toDateString();
+    $weekEnd = now()->endOfWeek()->toDateString();
+    $monthStart = now()->startOfMonth()->toDateString();
+    $monthEnd = now()->endOfMonth()->toDateString();
+    $yearStart = now()->startOfYear()->toDateString();
+    $yearEnd = now()->endOfYear()->toDateString();
 
-    if (Schema::hasTable('zones')) {
-        $zoneNumbers = DB::table('zones')
-            ->whereNotNull('number')
-            ->pluck('number');
+    $metrics = Cache::remember("dashboard_metrics_{$today}", 120, function () use (
+        $today,
+        $weekStart,
+        $weekEnd,
+        $monthStart,
+        $monthEnd,
+        $yearStart,
+        $yearEnd
+    ) {
+        $totalCustomers = 0;
+        $totalMeters = 0;
+        $dailyRevenue = 0.0;
+        $weeklyRevenue = 0.0;
+        $monthlyRevenue = 0.0;
+        $yearlyRevenue = 0.0;
 
-        foreach ($zoneNumbers as $number) {
-            $suffix = (string) $number;
+        if (Schema::hasTable('zones')) {
+            $zoneNumbers = DB::table('zones')
+                ->whereNotNull('number')
+                ->pluck('number');
 
-            $accountsTable = ZoneAccountTable::tableName($suffix);
-            if (Schema::hasTable($accountsTable)) {
-                $totalCustomers += DB::table($accountsTable)->count();
-            }
+            foreach ($zoneNumbers as $number) {
+                $suffix = (string) $number;
 
-            $metersTable = ZoneMeterTable::tableName($suffix);
-            if (Schema::hasTable($metersTable)) {
-                $totalMeters += DB::table($metersTable)->count();
+                $accountsTable = ZoneAccountTable::tableName($suffix);
+                if (Schema::hasTable($accountsTable)) {
+                    $totalCustomers += DB::table($accountsTable)->count();
+                }
+
+                $metersTable = ZoneMeterTable::tableName($suffix);
+                if (Schema::hasTable($metersTable)) {
+                    $totalMeters += DB::table($metersTable)->count();
+                }
+
+                $waterAccountsTable = ZoneWaterAccountTable::tableName($suffix);
+                $billsTable = ZoneBillTable::tableName($suffix);
+                $nonWaterBillsTable = ZoneNonWaterBillTable::tableName($suffix);
+
+                $hasWaterAccounts = Schema::hasTable($waterAccountsTable);
+                $hasBills = Schema::hasTable($billsTable);
+                $hasNonWaterBills = Schema::hasTable($nonWaterBillsTable);
+
+                // Daily
+                $paymentsToday = $hasWaterAccounts
+                    ? (float) DB::table($waterAccountsTable)->where('date', $today)->sum('credit')
+                    : 0.0;
+                $waterBillsToday = $hasBills
+                    ? (float) DB::table($billsTable)->where('date', $today)->sum('billed')
+                    : 0.0;
+                $nonWaterBillsToday = $hasNonWaterBills
+                    ? (float) DB::table($nonWaterBillsTable)->where('date', $today)->sum('amount')
+                    : 0.0;
+                $dailyRevenue += $paymentsToday - ($waterBillsToday + $nonWaterBillsToday);
+
+                // Weekly
+                $paymentsWeek = $hasWaterAccounts
+                    ? (float) DB::table($waterAccountsTable)->whereBetween('date', [$weekStart, $weekEnd])->sum('credit')
+                    : 0.0;
+                $waterBillsWeek = $hasBills
+                    ? (float) DB::table($billsTable)->whereBetween('date', [$weekStart, $weekEnd])->sum('billed')
+                    : 0.0;
+                $nonWaterBillsWeek = $hasNonWaterBills
+                    ? (float) DB::table($nonWaterBillsTable)->whereBetween('date', [$weekStart, $weekEnd])->sum('amount')
+                    : 0.0;
+                $weeklyRevenue += $paymentsWeek - ($waterBillsWeek + $nonWaterBillsWeek);
+
+                // Monthly
+                $paymentsMonth = $hasWaterAccounts
+                    ? (float) DB::table($waterAccountsTable)->whereBetween('date', [$monthStart, $monthEnd])->sum('credit')
+                    : 0.0;
+                $waterBillsMonth = $hasBills
+                    ? (float) DB::table($billsTable)->whereBetween('date', [$monthStart, $monthEnd])->sum('billed')
+                    : 0.0;
+                $nonWaterBillsMonth = $hasNonWaterBills
+                    ? (float) DB::table($nonWaterBillsTable)->whereBetween('date', [$monthStart, $monthEnd])->sum('amount')
+                    : 0.0;
+                $monthlyRevenue += $paymentsMonth - ($waterBillsMonth + $nonWaterBillsMonth);
+
+                // Yearly
+                $paymentsYear = $hasWaterAccounts
+                    ? (float) DB::table($waterAccountsTable)->whereBetween('date', [$yearStart, $yearEnd])->sum('credit')
+                    : 0.0;
+                $waterBillsYear = $hasBills
+                    ? (float) DB::table($billsTable)->whereBetween('date', [$yearStart, $yearEnd])->sum('billed')
+                    : 0.0;
+                $nonWaterBillsYear = $hasNonWaterBills
+                    ? (float) DB::table($nonWaterBillsTable)->whereBetween('date', [$yearStart, $yearEnd])->sum('amount')
+                    : 0.0;
+                $yearlyRevenue += $paymentsYear - ($waterBillsYear + $nonWaterBillsYear);
             }
         }
-    }
+
+        return [
+            'totalCustomers' => $totalCustomers,
+            'totalMeters' => $totalMeters,
+            'dailyRevenue' => $dailyRevenue,
+            'weeklyRevenue' => $weeklyRevenue,
+            'monthlyRevenue' => $monthlyRevenue,
+            'yearlyRevenue' => $yearlyRevenue,
+        ];
+    });
 
     return view('dashboard-home', [
         'activeZone' => $zone,
         'zonesCount' => $zonesCount,
-        'totalCustomers' => $totalCustomers,
-        'totalMeters' => $totalMeters,
+        'totalCustomers' => $metrics['totalCustomers'],
+        'totalMeters' => $metrics['totalMeters'],
+        'dailyRevenue' => $metrics['dailyRevenue'],
+        'weeklyRevenue' => $metrics['weeklyRevenue'],
+        'monthlyRevenue' => $metrics['monthlyRevenue'],
+        'yearlyRevenue' => $metrics['yearlyRevenue'],
         'section' => $section ?? 'overview',
         'page' => $page,
     ]);
 })->middleware('auth')->name('dashboard');
-
-
-
-
-
 
 Route::post('/logout', function () {
     Auth::logout();

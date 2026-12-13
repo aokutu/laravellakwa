@@ -45,6 +45,7 @@ class ZoneBillTable
             $table->integer('reciept')->nullable();
             $table->date('date')->nullable();
             $table->text('user')->nullable();
+            $table->index('date');
         });
 
         return $tableName;

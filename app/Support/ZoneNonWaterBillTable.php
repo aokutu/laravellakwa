@@ -34,6 +34,7 @@ class ZoneNonWaterBillTable
             $table->text('name');
             $table->float('amount');
             $table->date('date')->nullable();
+            $table->index('date');
         });
 
         return $tableName;

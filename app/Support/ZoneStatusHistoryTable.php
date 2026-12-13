@@ -34,6 +34,7 @@ class ZoneStatusHistoryTable
             $table->text('status');
             $table->text('task');
             $table->date('date');
+            $table->index('date');
         });
 
         return $tableName;

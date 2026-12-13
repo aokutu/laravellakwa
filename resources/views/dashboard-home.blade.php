@@ -61,6 +61,49 @@
                     {{ number_format($totalMeters) }}
                 </p>
             </div>
+            <br>
+
+         <div class="rounded-xl border border-sky-200/80 bg-sky-50/40 p-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-sky-600">
+                    Total Daily Revenue
+                </p>
+                <p class="mt-1 text-2xl font-bold text-sky-950 tabular-nums">
+                    {{ number_format($dailyRevenue, 2) }}
+                </p>
+            </div>
+
+            <div class="rounded-xl border border-sky-200/80 bg-sky-50/40 p-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-sky-600">
+                    Total Weekly Revenue
+                </p>
+                <p class="mt-1 text-2xl font-bold text-sky-950 tabular-nums">
+                    {{ number_format($weeklyRevenue, 2) }}
+                </p>
+            </div>
+
+
+            <div class="rounded-xl border border-sky-200/80 bg-sky-50/40 p-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-sky-600">
+                    Total Monthly Revenue
+                </p>
+                <p class="mt-1 text-2xl font-bold text-sky-950 tabular-nums">
+                    {{ number_format($monthlyRevenue, 2) }}
+                </p>
+            </div>
+
+
+            <div class="rounded-xl border border-sky-200/80 bg-sky-50/40 p-4">
+                <p class="text-xs font-semibold uppercase tracking-wider text-sky-600">
+                    Total Yearly Revenue
+                </p>
+                <p class="mt-1 text-2xl font-bold text-sky-950 tabular-nums">
+                    {{ number_format($yearlyRevenue, 2) }}
+                </p>
+            </div>
+
+
+
+
         </div> 
 
 
