@@ -1,22 +1,18 @@
 <?php
 
 use App\Livewire\Auth\Login;
-use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Auth;
-
 use App\Support\ZoneAccountTable;
-use App\Support\ZoneMeterTable;
 use App\Support\ZoneBillTable;
+use App\Support\ZoneMeterTable;
 use App\Support\ZoneNonWaterBillTable;
 use App\Support\ZoneWaterAccountTable;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Schema;
 
-
-
-
 Route::get('/login', Login::class)->name('login');
-
 
 Route::get('/dashboard/{section?}/{page?}', function (?string $section = null, ?string $page = null) {
     $zoneId = session('selected_zone_id');
@@ -133,6 +129,15 @@ Route::get('/dashboard/{section?}/{page?}', function (?string $section = null, ?
         ];
     });
 
+    $adminUsers = collect();
+
+    if ($section === 'admin' && $page === 'users' && Schema::hasTable('users')) {
+        $adminUsers = DB::table('users')
+            ->select('username', 'accessrights')
+            ->orderBy('username')
+            ->get();
+    }
+
     return view('dashboard-home', [
         'activeZone' => $zone,
         'zonesCount' => $zonesCount,
@@ -144,6 +149,7 @@ Route::get('/dashboard/{section?}/{page?}', function (?string $section = null, ?
         'yearlyRevenue' => $metrics['yearlyRevenue'],
         'section' => $section ?? 'overview',
         'page' => $page,
+        'adminUsers' => $adminUsers,
     ]);
 })->middleware('auth')->name('dashboard');
 
@@ -154,8 +160,6 @@ Route::post('/logout', function () {
 
     return redirect('/login');
 })->name('logout');
-
-
 
 Route::get('/', function () {
     return view('welcome');
@@ -168,9 +172,18 @@ Route::get('/zones/select', function () {
 });
 
 // Administrator
-Route::prefix('admin')->group(function () {
+Route::prefix('admin')->middleware('auth')->group(function () {
     Route::get('/users', function () {
-        return 'User Admin';
+        $users = Schema::hasTable('users')
+            ? DB::table('users')
+                ->select('username', 'accessrights')
+                ->orderBy('username')
+                ->get()
+            : collect();
+
+        return view('admin-users', [
+            'users' => $users,
+        ]);
     });
     Route::get('/company', function () {
         return 'Company Admin';
@@ -185,6 +198,31 @@ Route::prefix('admin')->group(function () {
         return 'Audit Trail';
     });
 });
+
+Route::post('/admin/users', function (\Illuminate\Http\Request $request) {
+    $validated = $request->validate([
+        'username' => ['required', 'string', 'max:255', 'unique:users,username'],
+        'password' => ['required', 'string', 'min:6'],
+        'rights' => ['nullable', 'array'],
+        'rights.*' => ['string', 'max:100'],
+    ]);
+
+    $accessRights = !empty($validated['rights'])
+        ? implode(', ', $validated['rights'])
+        : 'NONE';
+
+    DB::table('users')->insert([
+        'username' => $validated['username'],
+        'password' => Hash::make($validated['password']),
+        'accessrights' => $accessRights,
+        'status' => 'active',
+        'created_at' => now(),
+        'updated_at' => now(),
+    ]);
+
+    return redirect('/dashboard/admin/users')->with('status', 'User added.');
+})->middleware('auth');
+
 
 // Client Registration
 Route::prefix('clients')->group(function () {
