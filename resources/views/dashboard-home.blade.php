@@ -131,12 +131,41 @@
                                     >
                                         Reset
                                     </button>
-                                    <button
-                                        type="button"
-                                        class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 shadow-2xs transition-colors hover:bg-rose-100 cursor-pointer"
-                                    >
-                                        Delete
-                                    </button>
+                                  <tbody class="divide-y divide-sky-100 bg-white text-sky-950">
+    @forelse ($adminUsers as $user)
+        <tr wire:key="user-row-{{ $user->id }}" class="transition-colors hover:bg-sky-50/50">
+            <td class="px-5 py-3.5 font-medium text-sky-950">
+                {{ $user->username }}
+            </td>
+            <td class="px-5 py-3.5">
+                <span class="inline-flex items-center rounded-md border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-800 capitalize">
+                    {{ $user->accessrights }}
+                </span>
+            </td>
+            <td class="px-5 py-3.5 text-right">
+                <div class="inline-flex items-center justify-end gap-2">
+                    <button
+                        type="button"
+                        class="rounded-lg border border-sky-300 bg-white px-3 py-1.5 text-xs font-semibold text-sky-800 shadow-2xs transition-colors hover:bg-sky-50 cursor-pointer"
+                    >
+                        Reset
+                    </button>
+                    <livewire:admin.delete-user-button
+                        :userId="$user->id"
+                        :username="$user->username"
+                        :key="'delete-user-' . $user->id"
+                    />
+                </div>
+            </td>
+        </tr>
+    @empty
+        <tr>
+            <td colspan="3" class="px-5 py-8 text-center text-sm text-sky-900/60">
+                No users found in the database.
+            </td>
+        </tr>
+    @endforelse
+</tbody>
                                 </div>
                             </td>
                         </tr>
@@ -156,7 +185,9 @@
         id="add-user-dialog"
         class="m-auto w-full max-w-md rounded-xl border border-sky-200 bg-white p-0 text-sky-950 shadow-xl backdrop:bg-slate-900/40"
     >
-        <form method="POST" action="{{ url('/admin/users') }}" class="p-6 space-y-4">
+    <!--  /method="POST" action="{{ url('/admin/users') }}" -->
+
+        <form   wire:submit="save"  class="p-6 space-y-4">
             @csrf
             <div class="flex items-center justify-between border-b border-sky-100 pb-3">
                 <h3 class="text-base font-bold text-sky-950">Add New User</h3>

@@ -132,10 +132,10 @@ Route::get('/dashboard/{section?}/{page?}', function (?string $section = null, ?
     $adminUsers = collect();
 
     if ($section === 'admin' && $page === 'users' && Schema::hasTable('users')) {
-        $adminUsers = DB::table('users')
-            ->select('username', 'accessrights')
-            ->orderBy('username')
-            ->get();
+      $adminUsers = DB::table('users')
+    ->select('id', 'username', 'accessrights')
+    ->orderBy('username', 'asc')
+    ->get(); 
     }
 
     return view('dashboard-home', [
@@ -198,30 +198,6 @@ Route::prefix('admin')->middleware('auth')->group(function () {
         return 'Audit Trail';
     });
 });
-
-Route::post('/admin/users', function (\Illuminate\Http\Request $request) {
-    $validated = $request->validate([
-        'username' => ['required', 'string', 'max:255', 'unique:users,username'],
-        'password' => ['required', 'string', 'min:6'],
-        'rights' => ['nullable', 'array'],
-        'rights.*' => ['string', 'max:100'],
-    ]);
-
-    $accessRights = !empty($validated['rights'])
-        ? implode(', ', $validated['rights'])
-        : 'NONE';
-
-    DB::table('users')->insert([
-        'username' => $validated['username'],
-        'password' => Hash::make($validated['password']),
-        'accessrights' => $accessRights,
-        'status' => 'active',
-        'created_at' => now(),
-        'updated_at' => now(),
-    ]);
-
-    return redirect('/dashboard/admin/users')->with('status', 'User added.');
-})->middleware('auth');
 
 
 // Client Registration
